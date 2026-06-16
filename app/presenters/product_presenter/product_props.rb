@@ -113,6 +113,7 @@ class ProductPresenter::ProductProps
         total_price_including_tax_and_shipping: purchase_info[:total_price_including_tax_and_shipping],
         content_url: purchase_info[:content_url],
         subscription_has_lapsed: purchase_info[:subscription_has_lapsed],
+        is_free: purchase_info[:is_free],
         membership: purchase_info[:membership],
       }
     end

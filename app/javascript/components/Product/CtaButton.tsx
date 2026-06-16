@@ -156,7 +156,7 @@ export const CtaButton = React.forwardRef<HTMLAnchorElement, Props>(
         >
           {label ??
             (purchase
-              ? "Purchase again"
+              ? purchase.is_free ? "Get again" : "Purchase again"
               : product.recurrences
                 ? "Subscribe"
                 : selection.rent

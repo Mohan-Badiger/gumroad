@@ -1151,6 +1151,7 @@ class Purchase < ApplicationRecord
       gift_receiver_text: "#{purchase.try(:gifter_email)} bought this for you.",
       is_gift_sender_purchase: purchase.present? && purchase.is_gift_sender_purchase,
       gift_sender_text: "You bought this for #{purchase&.giftee_name_or_email}.",
+      is_free: purchase.present? && purchase.free_purchase?,
       content_url: purchase.has_content? ? url_redirect.try(:download_page_url) : nil,
       redirect_token: url_redirect.try(:token),
       url_redirect_external_id: url_redirect.try(:external_id),

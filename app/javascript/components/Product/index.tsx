@@ -177,6 +177,7 @@ export type Purchase = {
   show_view_content_button_on_product_page: boolean;
   total_price_including_tax_and_shipping: string;
   subscription_has_lapsed: boolean;
+  is_free: boolean;
   membership: { tier_name: string | null; tier_description: string | null; manage_url: string } | null;
 };
 export type ProductDiscount =

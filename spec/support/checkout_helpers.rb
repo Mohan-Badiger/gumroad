@@ -11,8 +11,8 @@ module CheckoutHelpers
 
     fill_in "Name a fair price", with: pwyw_price if pwyw_price.present?
 
-    if product.purchase_info_for_product_page(logged_in_user, Capybara.current_session.driver.browser.manage.all_cookies.find { |cookie| cookie[:name] == "_gumroad_guid" }&.[](:value)).present?
-      buy_text = "Purchase again"
+    if purchase_info = product.purchase_info_for_product_page(logged_in_user, Capybara.current_session.driver.browser.manage.all_cookies.find { |cookie| cookie[:name] == "_gumroad_guid" }&.[](:value))
+      buy_text = purchase_info[:is_free] ? "Get again" : "Purchase again"
     elsif cart
       buy_text = "Add to cart"
     elsif product.is_recurring_billing
